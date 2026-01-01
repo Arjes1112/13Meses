@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>13 Meses Juntos Mi Niña ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== ESTILO GENERAL ===== */
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #fdecef, #f9d9e2);
+    overflow-x: hidden;
+}
+
+/* ===== SECCIONES ===== */
+section {
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+section.activa {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== INICIO ===== */
+#inicio h1 {
+    font-size: 3em;
+    color: #8b0038;
+    margin-bottom: 20px;
+    animation: aparecer 2s ease;
+}
+
+#inicio p {
+    font-size: 1.25em;
+    max-width: 700px;
+    color: #5c0026;
+    animation: aparecer 3s ease;
+}
+
+/* ===== BOTÓN ===== */
+button {
+    margin-top: 35px;
+    padding: 15px 40px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 35px;
+    background: #c2185b;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #a00045;
+    transform: scale(1.08);
+}
+
+/* ===== CARTA ===== */
+#carta {
+    background: linear-gradient(135deg, #fff5f7, #f7d1dc);
+}
+
+.carta {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(6px);
+    max-width: 850px;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: subir 1.5s ease;
+}
+
+.carta img {
+    width: 280px;
+    border-radius: 22px;
+    margin-bottom: 25px;
+    animation: flotar 4s infinite ease-in-out;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.carta h2 {
+    color: #8b0038;
+    margin-bottom: 20px;
+}
+
+.carta p {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #4a0020;
+    text-align: justify;
+}
+
+/* ===== CORAZONES ===== */
+.corazon {
+    position: fixed;
+    bottom: -20px;
+    font-size: 18px;
+    animation: subirCorazon 6s linear infinite;
+    opacity: 0.7;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes aparecer {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes subir {
+    from {opacity: 0; transform: translateY(60px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes flotar {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+}
+
+@keyframes subirCorazon {
+    0% {transform: translateY(0); opacity: 0;}
+    10% {opacity: 0.8;}
+    100% {transform: translateY(-120vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== INICIO ===== -->
+<section id="inicio" class="activa">
+    <h1>Felices 13 Meses, Mi Amor ❤️</h1>
+    <p>
+        Trece meses caminando juntos, creciendo,
+        aprendiendo y amándonos con más fuerza cada día.
+        Esta historia… apenas comienza.
+    </p>
+    <button onclick="mostrarCarta()">Abrir mi carta 💌</button>
+</section>
+
+<!-- ===== CARTA ===== -->
+<section id="carta">
+    <div class="carta">
+        <img src="foto.jpeg" alt="Nuestra foto juntos">
+            <h2>Para el amor de mi vida</h2>
+            <p>
+                Amor mío,<br><br>
+
+                Hoy cumplimos 13 meses juntos, y aunque el tiempo pasa,
+                mi corazón sigue eligiéndote todos los días.
+                Gracias por ser mi paz, mi risa, mi refugio y mi hogar.
+                Cada momento contigo confirma que el amor verdadero sí existe,
+                y que lo nuestro es real, fuerte y hermoso.<br><br>
+
+                A tu lado he aprendido que amar es cuidar,
+                es comprender, es crecer juntos incluso en los días difíciles.
+                Prometo seguir caminando contigo, apoyarte,
+                respetarte y amarte con la misma intensidad
+                del primer día y aún más con el pasar del tiempo.<br><br>
+
+                Feliz 13 meses, mi esposa hermosa.
+                Te amo más de lo que las palabras pueden explicar. ❤️
+            </p>
+    </div>
+</section>
+
+<script>
+function mostrarCarta() {
+    document.getElementById("inicio").classList.remove("activa");
+    document.getElementById("carta").classList.add("activa");
+}
+
+// Corazones flotando
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.className = "corazon";
+    corazon.innerHTML = "❤️";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => corazon.remove(), 6000);
+}
+
+setInterval(crearCorazon, 500);
+</script>
+
+</body>
+</html>
